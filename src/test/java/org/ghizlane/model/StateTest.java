@@ -5,6 +5,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+import org.ghizlane.security.ContexteSecurite;
+import org.ghizlane.security.Role;
+import org.ghizlane.security.Utilisateur;
+import org.junit.jupiter.api.AfterEach;
 
 class StateTest {
 
@@ -17,9 +21,13 @@ class StateTest {
     private Troncon troncon2;
 
     private Expedition expedition;
+    private final Utilisateur agent =
+            new Utilisateur("agent01", Role.AGENT);
 
     @BeforeEach
     void setUp() {
+        ContexteSecurite.deconnecter();
+        ContexteSecurite.connecter(agent);
 
         casablanca = new Site(
                 "CAS", "Casablanca", TypeSite.DEPOT);
@@ -204,5 +212,9 @@ class StateTest {
 
         assertEquals(1, expedition.getItineraire().size());
         assertEquals("EN_TRANSIT", expedition.getEtat());
+    }
+    @AfterEach
+    void tearDown() {
+        ContexteSecurite.deconnecter();
     }
 }

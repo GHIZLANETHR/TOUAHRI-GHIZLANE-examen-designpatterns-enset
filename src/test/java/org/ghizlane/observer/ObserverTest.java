@@ -5,7 +5,10 @@ import org.ghizlane.model.*;
 import org.ghizlane.strategy.TarifStandard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
+import org.ghizlane.security.ContexteSecurite;
+import org.ghizlane.security.Role;
+import org.ghizlane.security.Utilisateur;
+import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ObserverTest {
@@ -13,8 +16,12 @@ class ObserverTest {
     private TableauDeBord tableauDeBord;
     private ServiceInformationClient serviceClient;
     private Troncon troncon;
+    private final Utilisateur agent =
+            new Utilisateur("agent01", Role.AGENT);
     @BeforeEach
     void setUp() {
+        ContexteSecurite.deconnecter();
+        ContexteSecurite.connecter(agent);
         Site casablanca = new Site(
                 "CAS", "Casablanca", TypeSite.DEPOT);
 
@@ -150,5 +157,9 @@ class ObserverTest {
 
         assertEquals(1,
                 tableauDeBord.getNombreNotifications());
+    }
+    @AfterEach
+    void tearDown() {
+        ContexteSecurite.deconnecter();
     }
 }
