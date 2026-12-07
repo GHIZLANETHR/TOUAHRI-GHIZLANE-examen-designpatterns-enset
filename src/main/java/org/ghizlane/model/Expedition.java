@@ -1,6 +1,7 @@
 
 package org.ghizlane.model;
 
+import org.ghizlane.observer.ObservateurExpedition;
 import org.ghizlane.state.EtatExpedition;
 import org.ghizlane.state.Preparation;
 
@@ -14,6 +15,9 @@ public class Expedition {
 
     private final List<Troncon> itineraire = new ArrayList<>();
 
+    private final List<ObservateurExpedition> observateurs =
+            new ArrayList<>();
+
     private EtatExpedition etat;
 
     public Expedition(Colis colis) {
@@ -26,32 +30,76 @@ public class Expedition {
         this.etat = new Preparation();
     }
 
-    // Ajouter un tronçon
+    // =========================
+    // Gestion des observateurs
+    // =========================
+
+    public void abonner(ObservateurExpedition observateur) {
+
+        if (observateur == null) {
+            throw new IllegalArgumentException(
+                    "Observateur obligatoire"
+            );
+        }
+
+        if (!observateurs.contains(observateur)) {
+            observateurs.add(observateur);
+        }
+    }
+
+    public void desabonner(ObservateurExpedition observateur) {
+        observateurs.remove(observateur);
+    }
+
+    private void notifierObservateurs(
+            String ancienEtat,
+            String nouvelEtat) {
+
+        for (ObservateurExpedition observateur :
+                new ArrayList<>(observateurs)) {
+
+            observateur.notifier(
+                    this,
+                    ancienEtat,
+                    nouvelEtat
+            );
+        }
+    }
+
+    public int getNombreObservateurs() {
+        return observateurs.size();
+    }
+
+    // =========================
+    // Gestion de l'itinéraire
+    // =========================
+
     public void ajouterTroncon(Troncon troncon) {
         etat.ajouterTroncon(this, troncon);
     }
 
-    // Supprimer un tronçon
     public void supprimerTroncon(int index) {
         etat.supprimerTroncon(this, index);
     }
 
-    // Méthode interne pour ajouter un tronçon
     public void ajouterTronconInterne(Troncon troncon) {
 
         if (troncon == null) {
-            throw new IllegalArgumentException("Tronçon obligatoire");
+            throw new IllegalArgumentException(
+                    "Tronçon obligatoire"
+            );
         }
 
         if (!itineraire.isEmpty()) {
 
-            Troncon dernier = itineraire.get(itineraire.size() - 1);
+            Troncon dernier =
+                    itineraire.get(itineraire.size() - 1);
 
             if (!dernier.getArrivee().getCode()
                     .equals(troncon.getDepart().getCode())) {
 
                 throw new IllegalArgumentException(
-                        "Itinéraire discontinu : les sites ne correspondent pas"
+                        "Itinéraire discontinu"
                 );
             }
         }
@@ -59,19 +107,17 @@ public class Expedition {
         itineraire.add(troncon);
     }
 
-    // Méthode interne pour supprimer un tronçon
     public void supprimerTronconInterne(int index) {
 
         if (index < 0 || index >= itineraire.size()) {
             throw new IndexOutOfBoundsException(
-                    "Index du tronçon invalide"
+                    "Index invalide"
             );
         }
 
         itineraire.remove(index);
     }
 
-    // Vérifier la validité de l'itinéraire
     public boolean estItineraireValide() {
 
         if (itineraire.isEmpty()) {
@@ -92,25 +138,39 @@ public class Expedition {
         return true;
     }
 
-    // Expédier le colis
+    // =========================
+    // Gestion des états
+    // =========================
+
     public void expedier() {
         etat.expedier(this);
     }
 
-    // Confirmer la livraison
     public void confirmerLivraison() {
         etat.confirmerLivraison(this);
     }
 
-    // Changer l'état
     public void changerEtat(EtatExpedition nouvelEtat) {
 
         if (nouvelEtat == null) {
-            throw new IllegalArgumentException("État obligatoire");
+            throw new IllegalArgumentException(
+                    "État obligatoire"
+            );
         }
 
+        String ancienEtat = etat.getNom();
+        String nouveauEtat = nouvelEtat.getNom();
+
+        // Changement d'état
         this.etat = nouvelEtat;
+
+        // Notification après le changement réussi
+        notifierObservateurs(ancienEtat, nouveauEtat);
     }
+
+    // =========================
+    // Getters
+    // =========================
 
     public String getEtat() {
         return etat.getNom();
