@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.ghizlane.javafx.controller.ExpeditionController"
+            styleClass="root">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="header">
+            <padding>
+                <Insets top="18" right="25" bottom="18" left="25"/>
+            </padding>
+
+            <Label text="LOGISTICA" styleClass="logo"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Gestion des expéditions"
+                   styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="18" styleClass="content">
+                <padding>
+                    <Insets top="25" right="30" bottom="25" left="30"/>
+                </padding>
+
+                <VBox spacing="5">
+                    <Label text="Gestion des expéditions"
+                           styleClass="page-title"/>
+                    <Label text="Créer, calculer et suivre vos colis"
+                           styleClass="subtitle"/>
+                </VBox>
+
+                <GridPane hgap="15" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="7" GridPane.columnIndex="0">
+                        <Label text="Référence du colis"/>
+                        <TextField fx:id="referenceField"
+                                   promptText="Ex : COLIS-001"/>
+                    </VBox>
+
+                    <VBox spacing="7" GridPane.columnIndex="1">
+                        <Label text="Poids (kg)"/>
+                        <TextField fx:id="poidsField"
+                                   promptText="Ex : 10.5"/>
+                    </VBox>
+                </GridPane>
+
+                <VBox spacing="12" styleClass="section">
+                    <Label text="Itinéraire" styleClass="section-title"/>
+
+                    <GridPane hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33.3"/>
+                            <ColumnConstraints percentWidth="33.3"/>
+                            <ColumnConstraints percentWidth="33.4"/>
+                        </columnConstraints>
+
+                        <VBox spacing="6" GridPane.columnIndex="0">
+                            <Label text="Site de départ"/>
+                            <ComboBox fx:id="departCombo" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.columnIndex="1">
+                            <Label text="Site d'arrivée"/>
+                            <ComboBox fx:id="arriveeCombo" maxWidth="Infinity"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.columnIndex="2">
+                            <Label text="Distance (km)"/>
+                            <TextField fx:id="distanceField"
+                                       promptText="Ex : 90"/>
+                        </VBox>
+                    </GridPane>
+
+                    <VBox spacing="6">
+                        <Label text="Politique tarifaire"/>
+                        <ComboBox fx:id="tarifCombo" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <Label text="Options supplémentaires"
+                           styleClass="section-title"/>
+
+                    <HBox spacing="25">
+                        <CheckBox fx:id="suiviCheck"
+                                  text="Suivi renforcé (+3 DH)"/>
+                        <CheckBox fx:id="manutentionCheck"
+                                  text="Manutention spéciale (+7 DH)"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Button text="Ajouter un tronçon"
+                                onAction="#ajouterTroncon"
+                                styleClass="primary-button"/>
+
+                        <Button text="Supprimer le dernier"
+                                onAction="#supprimerDernierTroncon"
+                                styleClass="secondary-button"/>
+                    </HBox>
+
+                    <Label text="Tronçons de l'itinéraire"
+                           styleClass="section-title"/>
+
+                    <ListView fx:id="itineraireList"
+                              prefHeight="120"
+                              maxHeight="160"/>
+                </VBox>
+
+                <HBox spacing="20" styleClass="summary">
+                    <VBox spacing="5">
+                        <Label text="Coût total estimé"
+                               styleClass="subtitle"/>
+                        <Label fx:id="coutLabel"
+                               text="0.00 DH"
+                               styleClass="price"/>
+                    </VBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <VBox spacing="5">
+                        <Label text="État de l'expédition"
+                               styleClass="subtitle"/>
+                        <Label fx:id="etatLabel"
+                               text="PREPARATION"
+                               styleClass="state-label"/>
+                    </VBox>
+                </HBox>
+
+                <Button text="Créer l'expédition"
+                        fx:id="creerButton"
+                        onAction="#creerExpedition"
+                        maxWidth="Infinity"
+                        styleClass="primary-button"/>
+
+                <VBox spacing="10" styleClass="section">
+                    <Label text="Suivi et contrôle d'accès"
+                           styleClass="section-title"/>
+
+                    <Label text="Rôle de l'utilisateur"/>
+                    <ComboBox fx:id="roleCombo" maxWidth="Infinity"/>
+
+                    <HBox spacing="10">
+                        <Button text="Expédier"
+                                fx:id="expedierButton"
+                                onAction="#expedier"
+                                styleClass="primary-button"
+                                HBox.hgrow="ALWAYS"
+                                maxWidth="Infinity"/>
+
+                        <Button text="Confirmer la livraison"
+                                fx:id="livrerButton"
+                                onAction="#confirmerLivraison"
+                                styleClass="success-button"
+                                HBox.hgrow="ALWAYS"
+                                maxWidth="Infinity"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8" styleClass="section">
+                    <Label text="Notifications et messages"
+                           styleClass="section-title"/>
+
+                    <TextArea fx:id="notificationArea"
+                              prefRowCount="7"
+                              wrapText="true"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

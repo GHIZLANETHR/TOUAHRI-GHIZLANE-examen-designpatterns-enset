@@ -1,0 +1,135 @@
+.root {
+    -fx-background-color: #F4F7FB;
+    -fx-font-family: "Segoe UI";
+}
+
+.header {
+    -fx-background-color: #172B4D;
+}
+
+.logo {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.header-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #DCE6F5;
+}
+
+.content {
+    -fx-background-color: #F4F7FB;
+}
+
+.page-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #172B4D;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #718096;
+}
+
+.section {
+    -fx-background-color: white;
+    -fx-padding: 18px;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12px;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #243B53;
+}
+
+.label {
+    -fx-text-fill: #334155;
+}
+
+.text-field,
+.combo-box,
+.list-view,
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-font-size: 13px;
+}
+
+.text-field,
+.combo-box {
+    -fx-pref-height: 38px;
+}
+
+.text-field:focused,
+.combo-box:focused,
+.text-area:focused {
+    -fx-border-color: #3182CE;
+}
+
+.primary-button {
+    -fx-background-color: #2457A7;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 17px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #1D4585;
+}
+
+.secondary-button {
+    -fx-background-color: #E8EEF7;
+    -fx-text-fill: #243B53;
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 17px;
+    -fx-cursor: hand;
+}
+
+.success-button {
+    -fx-background-color: #21865B;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7px;
+    -fx-padding: 11px 17px;
+    -fx-cursor: hand;
+}
+
+.success-button:hover {
+    -fx-background-color: #176B46;
+}
+
+.summary {
+    -fx-background-color: #EAF1FA;
+    -fx-padding: 18px;
+    -fx-background-radius: 10px;
+}
+
+.price {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #21865B;
+}
+
+.state-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.check-box {
+    -fx-text-fill: #334155;
+}
+
+.text-area {
+    -fx-control-inner-background: #F8FAFC;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12px;
+}
