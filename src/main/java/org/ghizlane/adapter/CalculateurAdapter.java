@@ -4,9 +4,7 @@ package org.ghizlane.adapter;
 import org.ghizlane.strategy.PolitiqueTarifaire;
 
 public class CalculateurAdapter implements PolitiqueTarifaire {
-
     private final AncienCalculateur ancienCalculateur;
-
     public CalculateurAdapter(AncienCalculateur ancienCalculateur) {
 
         if (ancienCalculateur == null) {
@@ -14,10 +12,8 @@ public class CalculateurAdapter implements PolitiqueTarifaire {
                     "Ancien calculateur obligatoire"
             );
         }
-
         this.ancienCalculateur = ancienCalculateur;
     }
-
     @Override
     public double calculerCout(double poidsKg, double distanceKm) {
 
