@@ -2,6 +2,7 @@
 package org.ghizlane.model;
 
 import org.ghizlane.strategy.PolitiqueTarifaire;
+import java.util.function.UnaryOperator;
 
 public class Troncon {
 
@@ -66,5 +67,14 @@ public class Troncon {
 
     public PolitiqueTarifaire getPolitiqueTarifaire() {
         return politiqueTarifaire;
+    }
+    public void ajouterOption(UnaryOperator<PolitiqueTarifaire> decorateur) {
+        if (decorateur == null) {
+            throw new IllegalArgumentException(
+                    "Le décorateur ne peut pas être null"
+            );
+        }
+
+        this.politiqueTarifaire = decorateur.apply(this.politiqueTarifaire);
     }
 }

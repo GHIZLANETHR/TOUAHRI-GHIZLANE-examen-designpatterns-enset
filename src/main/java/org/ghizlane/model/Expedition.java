@@ -187,4 +187,20 @@ public class Expedition {
     public List<Troncon> getItineraire() {
         return Collections.unmodifiableList(itineraire);
     }
+    public double estimerCout() {
+
+        if (!estItineraireValide()) {
+            throw new IllegalStateException(
+                    "Impossible d'estimer le coût : itinéraire invalide"
+            );
+        }
+
+        double coutTotal = 0.0;
+
+        for (Troncon troncon : itineraire) {
+            coutTotal += troncon.calculerCout(colis.getPoidsKg());
+        }
+
+        return coutTotal;
+    }
 }
